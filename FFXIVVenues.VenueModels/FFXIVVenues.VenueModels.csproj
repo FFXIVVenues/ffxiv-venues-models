@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
 	<ImplicitUsings>disable</ImplicitUsings>
     <PackageId>$(AssemblyName)</PackageId>
@@ -34,17 +34,6 @@
     <Optimize>False</Optimize>
     <DefineConstants>$(DefineConstants)TRACE</DefineConstants>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="..\LICENSE">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-    <None Include="..\logo.png">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="TimeZoneConverter" Version="5.0.0" />

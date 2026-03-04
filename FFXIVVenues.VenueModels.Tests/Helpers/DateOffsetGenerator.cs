@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace FFXIVVenues.VenueModels.Tests.Helpers;
+namespace FFXIVVenues.Tests.Helpers;
 
 public static class DateOffsetGenerator
 {

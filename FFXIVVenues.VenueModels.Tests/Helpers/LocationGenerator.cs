@@ -1,7 +1,7 @@
-﻿namespace FFXIVVenues.VenueModels.Tests.Helpers;
+namespace FFXIVVenues.Tests.Helpers;
 
 using System;
-using FFXIVVenues.VenueModels;
+
 
 public static class LocationGenerator
 {

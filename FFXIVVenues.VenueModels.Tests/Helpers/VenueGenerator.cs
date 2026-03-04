@@ -1,19 +1,19 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace FFXIVVenues.VenueModels.Tests.Helpers;
+namespace FFXIVVenues.Tests.Helpers;
 
 public static class VenueGenerator
 {
     private static Random random = new Random();
 
-    public static VenueModels.Venue GenerateVenue()
+    public static Venue GenerateVenue()
     {
         var managers = GetRandomManagerList();
         var tags = GetRandomTagList();
 
-        return new VenueModels.Venue
+        return new Venue
         {
             Id = Guid.NewGuid().ToString(),
             Name = $"Test Venue {random.Next(1000)}",
@@ -25,7 +25,7 @@ public static class VenueGenerator
             Discord = new Uri($"https://discord.gg/{GetRandomAlphanumericString(8)}"),
             OpenHouse = random.Next(2) == 1,
             Sfw = random.Next(2) == 1,
-            Schedule = new List<VenueModels.Schedule> {  },
+            Schedule = new List<Schedule> {  },
             ScheduleOverrides = new List<ScheduleOverride> {  },
             Notices = new List<Notice> {  },
             Managers = managers,

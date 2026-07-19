@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
+using FFXIVVenues.SDK.v1p0;
 
-namespace FFXIVVenues.SDK.v1p0.Requests;
+namespace FFXIVVenues.SDK.Internal.v1p0.Requests;
 
 /// <summary>
 /// Update approval status of a venue.

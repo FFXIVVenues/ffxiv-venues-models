@@ -1,4 +1,6 @@
-namespace FFXIVVenues.SDK.v1p0.Requests;
+using FFXIVVenues.SDK.v1p0;
+
+namespace FFXIVVenues.SDK.Internal.v1p0.Requests;
 
 /// <summary>
 /// Uploads or updates the image for a venue.

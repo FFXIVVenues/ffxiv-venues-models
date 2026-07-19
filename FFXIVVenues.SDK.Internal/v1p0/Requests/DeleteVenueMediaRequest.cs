@@ -1,17 +1,14 @@
-using System.Net.Http.Json;
-using FFXIVVenues.SDK.v1p0.Dtos;
-using FFXIVVenues.SDK.v1p0.Models;
-using FFXIVVenues.VenueModels;
+using FFXIVVenues.SDK.v1p0;
 
-namespace FFXIVVenues.SDK.v1p0.Requests;
+namespace FFXIVVenues.SDK.Internal.v1p0.Requests;
 
 /// <summary>
-/// Delete a venue.
+/// Delete the media (banner) associated with a specific venue.
 /// This endpoint requires an Authorization Key with Delete permission.
 /// </summary>
 /// <param name="client">The Venues client.</param>
 /// <param name="id">The Id of the venue.</param>
-public class DeleteVenueRequest(VenuesClient client, string id) : V1ApiRequest
+public class DeleteVenueMediaRequest(VenuesClient client, string id) : V1ApiRequest
 {
     /// <summary>
     /// Gets the Id of the venue.
@@ -21,7 +18,7 @@ public class DeleteVenueRequest(VenuesClient client, string id) : V1ApiRequest
     /// <inheritdoc />
     public override async Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
-        var response = await client.HttpClient.DeleteAsync($"/v1.0/venue/{Id}", cancellationToken).ConfigureAwait(false);
+        var response = await client.HttpClient.DeleteAsync($"/v1.0/venue/{Id}/media", cancellationToken).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
     }
 }

@@ -23,7 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\FFXIVVenues.SDK\FFXIVVenues.SDK.csproj" />
+      <ProjectReference Include="..\FFXIVVenues.SDK.Internal\FFXIVVenues.SDK.Internal.csproj" />
     </ItemGroup>
 
 </Project>

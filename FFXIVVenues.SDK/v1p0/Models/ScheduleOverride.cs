@@ -2,7 +2,7 @@
 
 namespace FFXIVVenues.SDK.v1p0.Models
 {
-    public class ScheduleOverride
+    public partial class ScheduleOverride
     {
         internal ScheduleOverride(ScheduleOverrideDto dto)
         {

@@ -41,6 +41,18 @@ public class ApiConfiguration
     /// Gets or sets whether to use sliding expiration for the cache.
     /// </summary>
     public bool UseSlidingExpiration { get; internal set; } = false;
+
+    /// <summary>
+    /// Gets or sets the maximum number of retry attempts for transient HTTP failures.
+    /// Set to 0 to disable retries.
+    /// </summary>
+    public int MaxRetries { get; internal set; } = 3;
+
+    /// <summary>
+    /// Gets or sets the base delay between retries. The actual delay is exponential:
+    /// base * 2^attempt (e.g. 500ms, 1s, 2s, 4s).
+    /// </summary>
+    public TimeSpan RetryBaseDelay { get; internal set; } = TimeSpan.FromMilliseconds(500);
 }
 
 public record ApiVersion(int Major, int Minor, int Patch)
@@ -155,6 +167,32 @@ public static class ApiConfigurationExtensions
     public static ApiConfiguration WithSlidingExpiration(this ApiConfiguration configuration, bool enabled)
     {
         configuration.UseSlidingExpiration = enabled;
+        return configuration;
+    }
+
+    /// <summary>
+    /// Sets the maximum number of retry attempts for transient HTTP failures.
+    /// Set to 0 to disable retries.
+    /// </summary>
+    /// <param name="configuration"></param>
+    /// <param name="maxRetries">The maximum number of retries</param>
+    /// <returns></returns>
+    public static ApiConfiguration WithMaxRetries(this ApiConfiguration configuration, int maxRetries)
+    {
+        configuration.MaxRetries = maxRetries;
+        return configuration;
+    }
+
+    /// <summary>
+    /// Sets the base delay between retries. The actual delay is exponential:
+    /// base * 2^attempt (e.g. 500ms, 1s, 2s, 4s).
+    /// </summary>
+    /// <param name="configuration"></param>
+    /// <param name="baseDelay">The base delay between retries</param>
+    /// <returns></returns>
+    public static ApiConfiguration WithRetryBaseDelay(this ApiConfiguration configuration, TimeSpan baseDelay)
+    {
+        configuration.RetryBaseDelay = baseDelay;
         return configuration;
     }
 }

@@ -4,13 +4,10 @@ using FFXIVVenues.SDK.v1p0.Models;
 using FFXIVVenues.SDK.v1p0.Requests;
 using Microsoft.Extensions.DependencyInjection;
 
-
 // Todo:
-// - Change how it gets venue media
-// - Hide authenticated requests (maybe a authed client and a pub client)
-// - Automated retry (configurable)
-//    - Add "Delete", "Flag" etc on to Models
-
+// - Add caching
+// - Automated retry / exponential back off (configurable)
+// - Add convenience methods to Venue
 
 namespace FFXIVVenues.SDK.v1p0;
 
@@ -19,11 +16,13 @@ namespace FFXIVVenues.SDK.v1p0;
 /// </summary>
 public class VenuesClient : IVenuesApi
 {
-    private readonly HttpClient _httpClient;
-    private readonly VenueCache _venueCache;
+    internal readonly HttpClient _httpClient;
+    internal readonly ResilientHttpClient _resilientHttpClient;
+    internal readonly VenueCache _venueCache;
 
     internal ServiceProvider ServiceProvider { get; set; }
     internal HttpClient HttpClient => _httpClient;
+    internal ResilientHttpClient ResilientHttpClient => _resilientHttpClient;
     
     /// <summary>
     /// Initializes a new instance of the <see cref="VenuesClient"/> class using internal bootstrapping.
@@ -55,8 +54,16 @@ public class VenuesClient : IVenuesApi
                 }
             });
             
+        serviceCollection.AddSingleton<ResilientHttpClient>(sp =>
+        {
+            var client = sp.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(ApiRequest));
+            var config = sp.GetRequiredService<ApiConfiguration>();
+            return new ResilientHttpClient(client, config);
+        });
+
         this.ServiceProvider = serviceCollection.BuildServiceProvider();
         _httpClient = this.ServiceProvider.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(ApiRequest));
+        _resilientHttpClient = this.ServiceProvider.GetRequiredService<ResilientHttpClient>();
         _venueCache = this.ServiceProvider.GetRequiredService<VenueCache>();
     }
 
@@ -65,16 +72,8 @@ public class VenuesClient : IVenuesApi
         => new FlagVenueRequest(this, id, category, description).ExecuteAsync();
 
     /// <inheritdoc />
-    public Task<byte[]> GetVenueMediaAsync(string id)
+    public Task<byte[]?> GetVenueMediaAsync(string id)
         => new GetVenueBannerRequest(this, id).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task UploadVenueMediaAsync(string id, byte[] imageData, string contentType)
-        => new UploadVenueBannerRequest(this, id, imageData, contentType).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task DeleteVenueMediaAsync(string id)
-        => new DeleteVenueMediaRequest(this, id).ExecuteAsync();
 
     /// <inheritdoc />
     public Task<IEnumerable<Venue>?> GetVenuesAsync(VenueSearchParameters? parameters = null)
@@ -84,36 +83,8 @@ public class VenuesClient : IVenuesApi
     public Task<Venue?> GetVenueAsync(string id, bool recordView = true)
         => new GetVenueRequest(this, id, recordView).ExecuteAsync();
 
-    /// <inheritdoc />
-    public Task UpsertVenueAsync(string id, Venue venue)
-        => new UpsertVenueRequest(this, venue).ExecuteAsync();
 
-    /// <inheritdoc />
-    public Task DeleteVenueAsync(string id)
-        => new DeleteVenueRequest(this, id).ExecuteAsync();
+    /// Random number generator
+    public Task<int> 
 
-    /// <inheritdoc />
-    public Task<bool> GetVenueApprovalStatusAsync(string id)
-        => new GetVenueApprovalStatusRequest(this, id).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task UpdateVenueApprovalStatusAsync(string id, bool approved)
-        => new UpdateVenueApprovalStatusRequest(this, id, approved).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task UpdateVenueAddedDateAsync(string id, DateTimeOffset addedDate)
-        => new UpdateVenueAddedDateRequest(this, id, addedDate).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task UpdateVenueLastModifiedDateAsync(string id, DateTimeOffset lastModified)
-        => new UpdateVenueLastModifiedDateRequest(this, id, lastModified).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task UpdateVenueScheduleOverrideAsync(string id, ScheduleOverride @override)
-        => new UpdateVenueScheduleOverrideRequest(this, id, @override).ExecuteAsync();
-
-    /// <inheritdoc />
-    public Task DeleteVenueScheduleOverrideAsync(string id, DateTimeOffset from, DateTimeOffset to)
-        => new DeleteVenueScheduleOverrideRequest(this, id, from, to).ExecuteAsync();
-    
 }

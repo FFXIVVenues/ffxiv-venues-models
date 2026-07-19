@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
-using FFXIVVenues.SDK.v1p0.Dtos;
+using FFXIVVenues.SDK.Internal.v1p0.Models;
+using FFXIVVenues.SDK.v1p0;
 using FFXIVVenues.SDK.v1p0.Models;
-using FFXIVVenues.VenueModels;
 
-namespace FFXIVVenues.SDK.v1p0.Requests;
+namespace FFXIVVenues.SDK.Internal.v1p0.Requests;
 
 /// <summary>
 /// Add/update a schedule override for a venue.

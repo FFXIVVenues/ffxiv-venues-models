@@ -3,9 +3,9 @@ using FFXIVVenues.SDK.v1p0.Requests;
 
 namespace FFXIVVenues.SDK.v1p0.Models;
 
-public class Venue
+public partial class Venue
 {
-    private readonly VenuesClient _client;
+    internal VenuesClient? _client;
     
     internal Venue(VenuesClient client, VenueDto dto)
     {
@@ -104,15 +104,9 @@ public class Venue
         return earliestOpening;
     }
 
+    public Func<Task<byte[]>>? GetMediaAsync { get; internal set; }
+    public Func<FlagCategory, string, Task>? FlagAsync { get; internal set; }
     
-    public Task Update() => new UpsertVenueRequest(this._client, this).ExecuteAsync();
-    
-    public Task Delete() => new DeleteVenueRequest(this._client, this.Id).ExecuteAsync();
-    
-    public Task<byte[]?> GetSplashAsync() => 
-        new GetVenueBannerRequest(this._client, this.Id).ExecuteAsync();
-    
-    public Task<byte[]?> GetMedia() => new GetVenueBannerRequest(this._client, this.Id).ExecuteAsync();
-
-
+    public Task<byte[]?> GetSplashAsync() => GetMediaAsync?.Invoke() ?? Task.FromResult<byte[]?>(null);
+    public Task<byte[]?> GetMedia() => GetMediaAsync?.Invoke() ?? Task.FromResult<byte[]?>(null);
 }

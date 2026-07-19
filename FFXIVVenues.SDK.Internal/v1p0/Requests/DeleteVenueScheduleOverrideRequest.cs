@@ -1,7 +1,6 @@
-using FFXIVVenues.SDK.v1p0.Dtos;
-using FFXIVVenues.SDK.v1p0.Models;
+using FFXIVVenues.SDK.v1p0;
 
-namespace FFXIVVenues.SDK.v1p0.Requests;
+namespace FFXIVVenues.SDK.Internal.v1p0.Requests;
 
 /// <summary>
 /// Delete a schedule override for a venue.
